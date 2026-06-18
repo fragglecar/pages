@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Your Cards Today</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a1628;
+            color: #ffffff;
+            font-family: 'Avenir', 'Avenir Next', 'Century Gothic', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 48px 20px 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-card {
+            background: linear-gradient(to bottom, #efffcc, #CCFF00);
+            padding: 36px 64px;
+            border-radius: 16px;
+            will-change: transform;
+        }
+
+        .header-card h1 {
+            font-family: 'Avenir', 'Avenir Next', 'Century Gothic', sans-serif;
+            font-weight: 900;
+            font-size: 2.6rem;
+            letter-spacing: 0.2em;
+            color: #333333;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .modules-container {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            padding: 40px 40px;
+            flex: 1;
+            flex-wrap: wrap;
+            background-color: #000000;
+        }
+
+        .module {
+            background-color: #3a3a3a;
+            border-radius: 14px;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 300px;
+            gap: 20px;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .module img {
+            width: 100%;
+            max-width: 260px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            display: block;
+        }
+
+        .price-container {
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .price-label {
+            font-family: 'Avenir', 'Avenir Next', 'Century Gothic', sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            color: #CCFF00;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .price-value {
+            font-family: 'Avenir', 'Avenir Next', 'Century Gothic', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .ebay-btn {
+            display: inline-block;
+            padding: 13px 32px;
+            background-color: #CCFF00;
+            color: #0a1628;
+            font-family: 'Avenir', 'Avenir Next', 'Century Gothic', sans-serif;
+            font-weight: 900;
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-decoration: none;
+            border-radius: 7px;
+            text-transform: uppercase;
+            transition: background-color 0.2s;
+        }
+
+        .ebay-btn:hover {
+            background-color: #00dd00;
+        }
+
+        footer {
+            padding: 28px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-label {
+            font-family: 'Avenir', 'Avenir Next', 'Century Gothic', sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            color: #CCFF00;
+            text-transform: uppercase;
+            margin-right: 6px;
+        }
+
+        .footer-btn {
+            display: inline-block;
+            padding: 11px 26px;
+            background-color: transparent;
+            color: #CCFF00;
+            border: 2px solid #CCFF00;
+            font-family: 'Avenir', 'Avenir Next', 'Century Gothic', sans-serif;
+            font-weight: 900;
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+            text-decoration: none;
+            border-radius: 7px;
+            text-transform: uppercase;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .footer-btn:hover {
+            background-color: #CCFF00;
+            color: #0a1628;
+        }
+
+        .price-value.loading {
+            font-size: 1rem;
+            opacity: 0.5;
+            animation: pulse 1.2s ease-in-out infinite;
+        }
+
+        .price-value.error {
+            font-size: 0.85rem;
+            color: #ff6b6b;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-card" id="header-card">
+            <h1>Check Your Cards Today</h1>
+        </div>
+    </header>
+
+    <main class="modules-container">
+
+        <!-- Module 1: Greedent V Alternate Full Art — Fusion Strike -->
+        <div class="module">
+            <img
+                src="https://product-images.tcgplayer.com/fit-in/400x558/253157.jpg"
+                alt="Greedent V Alternate Full Art — Fusion Strike"
+                onerror="this.onerror=null;this.src='https://images.pokemonwizard.com/uploads/images/cards/2906/253157-greedent-v-alternate-full-art-medium.jpg';"
+            />
+            <div class="price-container">
+                <div class="price-label">Current Price</div>
+                <div class="price-value loading" id="price-greedent">Loading…</div>
+            </div>
+            <a
+                class="ebay-btn"
+                href="https://www.ebay.com/sch/i.html?_nkw=Greedent+Alternate&_sop=10"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                eBay Listings
+            </a>
+        </div>
+
+        <!-- Module 2: Bibarel — Crown Zenith Galarian Gallery -->
+        <div class="module">
+            <img
+                src="https://product-images.tcgplayer.com/fit-in/400x558/475643.jpg"
+                alt="Bibarel — Crown Zenith Galarian Gallery"
+                onerror="this.onerror=null;this.src='https://images.pokemonwizard.com/uploads/images/cards/17689/475643-bibarel-medium.jpg';"
+            />
+            <div class="price-container">
+                <div class="price-label">Current Price</div>
+                <div class="price-value loading" id="price-bibarel">Loading…</div>
+            </div>
+            <a
+                class="ebay-btn"
+                href="https://www.ebay.com/sch/i.html?_nkw=Bibarel+Gallery&_sop=10"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                eBay Listings
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <a class="footer-btn" href="https://getcollectr.com/index.html" target="_blank" rel="noopener noreferrer">Collectr</a>
+        <a class="footer-btn" href="https://tcgplayer.com/" target="_blank" rel="noopener noreferrer">TCG Player</a>
+        <a class="footer-btn" href="https://boxed.gg" target="_blank" rel="noopener noreferrer">Boxed</a>
+        <a class="footer-btn" href="https://rip.fun" target="_blank" rel="noopener noreferrer">RIP.FUN</a>
+    </footer>
+
+
+    <script>
+        // pokemontcg.io is a free, CORS-enabled API with live TCGPlayer market prices.
+        // No API key required (1000 req/day free tier).
+        const CARDS = [
+            { elId: 'price-greedent', cardId: 'swsh8-257'           },
+            { elId: 'price-bibarel',  cardId: 'swsh12pt5gg-GG25'    }
+        ];
+
+        function extractMarketPrice(tcgplayer) {
+            if (!tcgplayer?.prices) return null;
+            // Walk all variants and return the first non-null market price
+            for (const variant of Object.values(tcgplayer.prices)) {
+                if (variant?.market != null) return variant.market;
+            }
+            return null;
+        }
+
+        async function loadPrice(card) {
+            const el = document.getElementById(card.elId);
+            try {
+                const res  = await fetch(
+                    `https://api.pokemontcg.io/v2/cards/${card.cardId}`,
+                    { signal: AbortSignal.timeout(10000) }
+                );
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const { data } = await res.json();
+                const price = extractMarketPrice(data.tcgplayer);
+                if (price == null) throw new Error('No market price in response');
+
+                el.textContent = `$${price.toFixed(2)}`;
+                el.classList.remove('loading', 'error');
+            } catch (e) {
+                el.textContent = 'Unavailable';
+                el.classList.remove('loading');
+                el.classList.add('error');
+                console.warn(`Price fetch failed for ${card.cardId}:`, e);
+            }
+        }
+
+        CARDS.forEach(loadPrice);
+    </script>
+
+    <script>
+        // 3D header tilt — tracks cursor across the full window
+        const headerCard = document.getElementById('header-card');
+        gsap.set(headerCard, { transformPerspective: 900, transformOrigin: 'center center' });
+
+        const rotYTo = gsap.quickTo(headerCard, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+        const rotXTo = gsap.quickTo(headerCard, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+
+        window.addEventListener('mousemove', (e) => {
+            const rect = headerCard.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dx = (e.clientX - cx) / (window.innerWidth / 2);
+            const dy = (e.clientY - cy) / (window.innerHeight / 2);
+            rotYTo(dx * 25);
+            rotXTo(-dy * 25);
+        });
+
+        window.addEventListener('mouseleave', () => {
+            rotYTo(0);
+            rotXTo(0);
+        });
+
+        // Scale on rollover using GSAP reverse — play() forward on enter, reverse() on leave.
+        // GSAP automatically inverts the ease on reverse, giving a satisfying snap-back.
+        document.querySelectorAll('.ebay-btn, .footer-btn').forEach(btn => {
+            const tween = gsap.to(btn, {
+                scale: 1.15,
+                duration: 0.6,
+                ease: 'elastic.out(1, 0.3)',
+                paused: true,
+                overwrite: 'auto'
+            });
+            btn.addEventListener('mouseenter', () => tween.play());
+            btn.addEventListener('mouseleave', () => tween.reverse());
+        });
+    </script>
+</body>
+</html>
